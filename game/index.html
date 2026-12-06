@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewords — every word pulls the tide in</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+
+  <!-- ============ HOW TO PLAY (the cover screen) ============ -->
+  <section id="screen-howto" class="screen howto">
+    <p class="kicker">A word game in three rounds · no clock — the tide is the clock</p>
+    <h1>Tidewords</h1>
+    <p class="twist">Every word you spell pulls the tide one edge closer. The 6×6 board shrinks
+    with each word — score before the sea takes the last tile.</p>
+
+    <div class="demo" aria-label="Example board">
+      <div class="demo-board">
+        <span class="tile">S</span><span class="tile picked">W</span><span class="tile">A</span><span class="tile">R</span><span class="tile">M</span><span class="tile">L</span>
+        <span class="tile">T</span><span class="tile picked">A</span><span class="tile">E</span><span class="tile">O</span><span class="tile">N</span><span class="tile">D</span>
+        <span class="tile">I</span><span class="tile picked">V</span><span class="tile">C</span><span class="tile">K</span><span class="tile">P</span><span class="tile">U</span>
+        <span class="tile doomed">B</span><span class="tile doomed picked">E</span><span class="tile doomed">G</span><span class="tile doomed">L</span><span class="tile doomed">O</span><span class="tile doomed">W</span>
+      </div>
+      <p class="demo-caption"><strong>WAVE</strong> is picked — and its <strong>E</strong> sits on the
+      row the tide takes next, so it pays extra. Then that whole row drowns.</p>
+    </div>
+
+    <ol class="rules">
+      <li><strong>Spell a word.</strong> Click letters that touch — sideways, up, down or diagonal — at least 3 letters, then Play word.</li>
+      <li><strong>Each word costs one edge.</strong> The tide sinks the bottom row, then the right column, then the top, then the left — and in again. Long words are worth more, because every word costs the same edge.</li>
+      <li><strong>Save letters from the tide.</strong> A letter on the edge about to sink pays +5 extra. One sandbag a round holds the tide still for one word.</li>
+    </ol>
+
+    <p class="controls"><strong>Controls:</strong> mouse — click letters, then Play word.
+    Keyboard — <kbd>Enter</kbd> plays the word, <kbd>Backspace</kbd> clears the pick,
+    <kbd>S</kbd> sets a sandbag. Three rounds, the words pay more each round. Clear the board for a +50 bonus.</p>
+
+    <button id="btn-start" class="primary" type="button">Start playing</button>
+    <p class="fine">One complete game, no install, no network. Built for the make.fun word-game bounty.</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen play" hidden>
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">Round</span><span id="hud-round" class="hud-value">Round 1 of 3</span></div>
+      <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">Score 0</span></div>
+      <div class="hud-item"><span class="hud-label">This round</span><span id="hud-round-score" class="hud-value">This round 0</span></div>
+    </header>
+    <p id="tide-next" class="tide-banner" role="status"></p>
+    <div class="play-grid">
+      <div class="board-wrap">
+        <div id="board" class="board" role="group" aria-label="Letter board"></div>
+        <p id="current-word" class="current-word empty">Pick letters that touch…</p>
+        <p id="feedback" class="feedback info" role="status"></p>
+      </div>
+      <aside class="side">
+        <div class="controls-row">
+          <button id="btn-play" class="primary" type="button">Play word</button>
+          <button id="btn-clear" class="secondary" type="button">Clear</button>
+          <button id="btn-sandbag" class="secondary" type="button">Sandbag (1 left)</button>
+          <button id="btn-end-round" class="quiet" type="button">End round</button>
+        </div>
+        <h2>Words this round</h2>
+        <ul id="played-list" class="played-list"></ul>
+        <p class="side-note">The tide takes one edge per word: bottom, right, top, left, then in again.
+        Letters on the next edge pay +5 each. Round 2 pays ×1.5, round 3 pays ×2.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ ROUND / GAME END ============ -->
+  <section id="screen-end" class="screen end" hidden>
+    <h1 id="end-title">Round over</h1>
+    <p id="end-sub" class="end-sub"></p>
+    <ul id="end-rows" class="end-rows"></ul>
+    <p id="end-best" class="end-best"></p>
+    <button id="btn-next-round" class="primary" type="button">Start round 2</button>
+  </section>
+
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
